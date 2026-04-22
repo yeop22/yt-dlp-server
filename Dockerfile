@@ -13,5 +13,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app.py .
 
-# Shell form CMD — ${PORT} 를 런타임에 expand (Railway 가 주입)
-CMD uvicorn app:app --host 0.0.0.0 --port ${PORT:-8000}
+# Python 이 os.getenv("PORT") 로 직접 포트 읽어 실행
+# → Railway 의 $PORT 자동 주입 대응 (shell expansion 이슈 회피)
+CMD ["python", "app.py"]
